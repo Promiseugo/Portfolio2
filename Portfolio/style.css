@@ -1,0 +1,686 @@
+/* =============================================
+   PROMISE CHIBUNNA — PORTFOLIO STYLESHEET
+   Demonstrating: Selectors, Text Styling,
+   Box Model, Positioning, Flexbox
+   ============================================= */
+
+/* ---- CSS VARIABLES ---- */
+:root {
+  --bg:        #080e14;
+  --bg-2:      #0f1923;
+  --bg-card:   #111d2b;
+  --green:     #22c55e;
+  --green-dim: #16a34a;
+  --green-glow:#22c55e33;
+  --text:      #e2e8f0;
+  --text-muted:#64748b;
+  --border:    #1e3a4a;
+  --font-head: 'Syne', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+  --radius:    8px;
+  --transition: 0.25s ease;
+  --nav-h:     64px;
+}
+
+/* =============================================
+   RESET & BASE — Element Selectors
+   ============================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-head);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+a {
+  color: var(--green);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+a:hover {
+  color: #86efac;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+ul {
+  list-style: none;
+}
+
+/* =============================================
+   ID SELECTOR — Navbar  (position: fixed)
+   ============================================= */
+#navbar {
+  position: fixed;        /* ← fixed positioning requirement */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--nav-h);
+  background-color: rgba(8, 14, 20, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 48px;
+  z-index: 999;
+}
+
+/* CLASS SELECTOR — nav logo */
+.nav-logo {
+  font-family: var(--font-head);
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.5px;
+}
+
+.dot {
+  color: var(--green);
+}
+
+/* CLASS SELECTOR — nav link list */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+/* Element + Class combination */
+.nav-links a {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+  transition: color var(--transition), border-color var(--transition);
+}
+
+/* Hover effect on navigation links */
+.nav-links a:hover {
+  color: var(--green);
+  border-bottom-color: var(--green);
+}
+
+/* =============================================
+   ID SELECTOR — Header Section
+   ============================================= */
+#header {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: calc(var(--nav-h) + 60px) 48px 80px;
+  overflow: hidden;
+}
+
+/* Background noise texture overlay */
+.header-noise {
+  position: absolute;  /* ← another position use */
+  inset: 0;
+  background-image:
+    radial-gradient(ellipse 60% 60% at 70% 40%, #22c55e12, transparent),
+    radial-gradient(ellipse 40% 80% at 90% 80%, #0ea5e911, transparent);
+  pointer-events: none;
+}
+
+.header-content {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+}
+
+/* CLASS SELECTOR */
+.header-label {
+  font-size: 0.75rem;
+  color: var(--green);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 24px;
+  display: inline-block;
+  border: 1px solid var(--green);
+  padding: 4px 12px;
+  border-radius: 2px;
+}
+
+/* CLASS SELECTOR — main name heading */
+.header-name {
+  font-size: clamp(2.8rem, 7vw, 6rem);
+  color: var(--text);
+  margin-bottom: 16px;
+  letter-spacing: -2px;
+}
+
+/* CLASS SELECTOR — accent colour for "Promise" */
+.accent {
+  color: var(--green);
+}
+
+.header-tagline {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  margin-bottom: 40px;
+  font-family: var(--font-mono);
+}
+
+/* CLASS SELECTOR — social link row (flexbox) */
+.header-socials {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* Social media link styling */
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  padding: 8px 18px;
+  border-radius: var(--radius);
+  transition: color var(--transition), border-color var(--transition),
+              background-color var(--transition);
+}
+
+/* Hover effect on social media links */
+.social-link:hover {
+  color: var(--green);
+  border-color: var(--green);
+  background-color: var(--green-glow);
+}
+
+.header-scroll-hint {
+  position: absolute;
+  bottom: 36px;
+  left: 48px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  writing-mode: vertical-lr;
+}
+
+.scroll-line {
+  display: block;
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(to bottom, var(--green), transparent);
+  margin-top: 8px;
+}
+
+/* =============================================
+   SHARED SECTION STYLES
+   ============================================= */
+section {
+  padding: 100px 48px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* CLASS SELECTOR — section label badge */
+.section-label {
+  font-size: 0.7rem;
+  color: var(--green);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  margin-bottom: 12px;
+}
+
+/* CLASS SELECTOR — shared section title */
+.section-title {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  color: var(--text);
+  margin-bottom: 48px;
+  letter-spacing: -1px;
+}
+
+/* =============================================
+   ID SELECTOR — About Section
+   ============================================= */
+#about {
+  border-top: 1px solid var(--border);
+}
+
+/* CLASS SELECTOR — about flex grid (side-by-side layout) */
+.about-grid {
+  display: flex;          /* ← Flexbox for side-by-side layout */
+  gap: 64px;
+  align-items: flex-start;
+}
+
+.about-image-wrap {
+  position: relative;   /* ← relative positioning */
+  flex-shrink: 0;
+}
+
+.profile-img {
+  width: 280px;
+  height: 280px;
+  border-radius: 4px;
+  border: 2px solid var(--border);
+  object-fit: cover;
+}
+
+/* CLASS SELECTOR — image badge */
+.img-badge {
+  position: absolute;   /* ← absolute positioning on badge */
+  bottom: -16px;
+  left: -16px;
+  background: var(--green);
+  color: #000;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  letter-spacing: 0.05em;
+  font-family: var(--font-mono);
+}
+
+.about-text {
+  flex: 1;
+}
+
+/* Element selector for paragraphs inside about-text */
+.about-text p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+  line-height: 1.8;
+}
+
+.about-text strong {
+  color: var(--text);
+}
+
+/* CLASS SELECTOR — stats row */
+.about-stats {
+  display: flex;        /* ← Flexbox for stats row */
+  gap: 32px;
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-num {
+  font-family: var(--font-head);
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--green);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 4px;
+}
+
+/* =============================================
+   ID SELECTOR — Skills Section (Flexbox)
+   ============================================= */
+#skills {
+  border-top: 1px solid var(--border);
+  background-color: var(--bg-2);
+  max-width: 100%;
+  padding: 100px 48px;
+}
+
+#skills .section-title,
+#skills .section-label {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* CLASS SELECTOR — skills flex container */
+.skills-flex {
+  display: flex;          /* ← Flexbox for side-by-side skills */
+  flex-wrap: wrap;
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* CLASS SELECTOR — individual skill card */
+.skill-card {
+  flex: 1 1 180px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px 20px;      /* ← Box model: padding */
+  margin: 0;               /* ← Box model: margin */
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.skill-card:hover {
+  border-color: var(--green);
+  transform: translateY(-4px);
+}
+
+.skill-icon {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  color: var(--green);
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.skill-name {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text);
+  font-family: var(--font-mono);
+  margin-bottom: 12px;
+}
+
+/* CLASS SELECTOR — skill bar background */
+.skill-bar {
+  width: 100%;
+  height: 3px;
+  background-color: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+/* CLASS SELECTOR — filled portion of bar */
+.skill-fill {
+  height: 100%;
+  background: linear-gradient(to right, var(--green-dim), var(--green));
+  border-radius: 999px;
+  transition: width 1s ease;
+}
+
+/* =============================================
+   ID SELECTOR — Projects Section
+   ============================================= */
+#projects {
+  border-top: 1px solid var(--border);
+}
+
+/* CLASS SELECTOR — projects grid (flexbox) */
+.projects-grid {
+  display: flex;          /* ← Flexbox for cards */
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+/* CLASS SELECTOR — single project card */
+.project-card {
+  flex: 1 1 300px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.project-card:hover {
+  border-color: var(--green);
+  transform: translateY(-6px);
+}
+
+.project-img-wrap {
+  position: relative;     /* ← relative for tag badge */
+  overflow: hidden;
+}
+
+.project-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.project-card:hover .project-img {
+  transform: scale(1.04);
+}
+
+/* CLASS SELECTOR — project category tag */
+.project-tag {
+  position: absolute;     /* ← absolute positioning for tag */
+  top: 14px;
+  right: 14px;
+  background: rgba(8, 14, 20, 0.85);
+  color: var(--green);
+  font-size: 0.68rem;
+  font-family: var(--font-mono);
+  padding: 4px 10px;
+  border: 1px solid var(--green);
+  border-radius: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* CLASS SELECTOR — card content body */
+.project-body {
+  padding: 24px;          /* ← Box model: padding */
+  margin: 0;              /* ← Box model: margin */
+}
+
+/* CLASS SELECTOR — project title */
+.project-title {
+  font-size: 1.1rem;
+  color: var(--text);
+  margin-bottom: 10px;
+  font-family: var(--font-head);
+}
+
+/* CLASS SELECTOR — project description */
+.project-desc {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+/* CLASS SELECTOR — "View Project" button */
+.btn-project {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--green);
+  border: 1px solid var(--green);
+  padding: 8px 20px;      /* ← Box model: padding */
+  border-radius: var(--radius);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+/* Hover effect on button */
+.btn-project:hover {
+  background-color: var(--green);
+  color: #000;
+}
+
+/* =============================================
+   ID SELECTOR — Contact Section
+   ============================================= */
+#contact {
+  border-top: 1px solid var(--border);
+  background-color: var(--bg-2);
+  max-width: 100%;
+  padding: 100px 48px;
+}
+
+#contact .section-title,
+#contact .section-label,
+#contact .contact-intro {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.contact-intro {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  max-width: 560px;
+  margin-bottom: 48px;
+  display: block;
+}
+
+/* CLASS SELECTOR — contact cards flex row */
+.contact-cards {
+  display: flex;          /* ← Flexbox for contact cards */
+  gap: 20px;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* CLASS SELECTOR — individual contact card */
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex: 1 1 260px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px 28px;     /* ← Box model: padding */
+  color: var(--text);
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+/* Hover effect on contact cards */
+.contact-card:hover {
+  border-color: var(--green);
+  transform: translateY(-4px);
+  color: var(--text);
+}
+
+.contact-icon {
+  width: 48px;
+  height: 48px;
+  background-color: var(--green-glow);
+  border: 1px solid var(--green);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--green);
+  flex-shrink: 0;
+}
+
+.contact-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.contact-type {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--text-muted);
+}
+
+.contact-value {
+  font-size: 0.82rem;
+  color: var(--text);
+  word-break: break-all;
+}
+
+/* =============================================
+   ID SELECTOR — Footer
+   ============================================= */
+#footer {
+  border-top: 1px solid var(--border);
+  padding: 36px 48px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  line-height: 2;
+}
+
+/* CLASS SELECTOR */
+.footer-sub {
+  font-size: 0.7rem;
+  opacity: 0.5;
+}
+
+/* =============================================
+   RESPONSIVE — Mobile Adjustments
+   ============================================= */
+@media (max-width: 768px) {
+  #navbar {
+    padding: 0 20px;
+  }
+
+  .nav-links {
+    gap: 16px;
+  }
+
+  section {
+    padding: 72px 24px;
+  }
+
+  #header {
+    padding: calc(var(--nav-h) + 40px) 24px 60px;
+  }
+
+  /* Stack about section vertically on mobile */
+  .about-grid {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .profile-img {
+    width: 220px;
+    height: 220px;
+  }
+
+  .about-stats {
+    gap: 20px;
+  }
+
+  .header-scroll-hint {
+    display: none;
+  }
+
+  #skills, #contact {
+    padding: 72px 24px;
+  }
+
+  #footer {
+    padding: 28px 24px;
+  }
+}
